@@ -1,0 +1,8 @@
+transformers>=5.0.0rc0
+torch>=2.0.0
+huggingface_hub>=0.23.0
+Pillow
+numpy
+accelerate
+bitsandbytes>=0.41.0
+scipy
