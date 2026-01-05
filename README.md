@@ -95,20 +95,33 @@ Enable 4-bit or 8-bit quantization to significantly reduce VRAM usage:
 
 ## Installation
 
-1. Copy this folder to your ComfyUI `custom_nodes` directory
+1. Clone this repository to your ComfyUI `custom_nodes` directory:
+```bash
+cd /path/to/ComfyUI/custom_nodes
+git clone https://github.com/Niutonian/comfyui_Niutonian_GLM_4_6V.git
+```
+
 2. Install dependencies:
 ```bash
+cd comfyui_Niutonian_GLM_4_6V
 pip install -r requirements.txt
 ```
+
+3. Restart ComfyUI to load the new nodes
 
 ## Usage Tips
 
 ### For Low VRAM Systems (8-12GB)
 1. Enable 4-bit quantization in Niutonian GLM46VLoader
-2. Use `torch_dtype="bfloat16"`
+2. Use `torch_dtype="float16"`
 3. Set `low_cpu_mem_usage=True`
 
 ### For Medium VRAM Systems (16-24GB)
+1. Try 8-bit quantization first
+2. Fall back to 4-bit if needed
+3. Use `torch_dtype="float16"`
+
+### For Medium VRAM Systems (24-32GB)
 1. Try 8-bit quantization first
 2. Fall back to 4-bit if needed
 3. Use `torch_dtype="bfloat16"`
@@ -137,6 +150,12 @@ pip install -r requirements.txt
 2. Use quantization (4-bit/8-bit) for faster inference
 3. Reduce image resolution if possible
 4. Check GPU utilization
+
+### Grey or Missing Images
+If the image is generated but appears grey or not showing properly:
+1. Reduce the image size to 1024x1024 or lower
+2. Try again with the smaller resolution
+3. This often resolves display issues with large images
 
 ## Testing
 
